@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+/* Shared design token used by text-primary, bg-primary and border-primary. */
+@theme {
+  --color-primary: #06A2C2;
+}
+
+@keyframes hero-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* A soft moving light behind the hero image, kept calm enough for a portfolio. */
+.hero-orbit {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgb(6 182 212 / 0.08) 80deg,
+    rgb(59 130 246 / 0.58) 150deg,
+    rgb(6 182 212 / 0.24) 215deg,
+    transparent 290deg
+  );
+  animation: hero-orbit 14s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-orbit {
+    animation: none;
+  }
+}
+
+@keyframes skill-orbit {
+  to { transform: rotate(360deg); }
+}
+
+.skill-constellation svg path {
+  stroke: rgb(6 162 194 / 0.38);
+  stroke-width: 1.4;
+}
+
+.skill-node {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 9999px;
+  color: var(--skill-color);
+  background: #111a3e;
+  box-shadow: 0 0 0 7px rgb(17 26 62 / 0.55);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.skill-node:hover {
+  transform: translateY(-4px) scale(1.06);
+  box-shadow: 0 0 0 7px rgb(17 26 62 / 0.55), 0 0 20px color-mix(in srgb, var(--skill-color) 45%, transparent);
+}
+
+.skill-ring {
+  position: absolute;
+  border: 1px solid rgb(6 162 194 / 0.28);
+  border-radius: 9999px;
+}
+
+.skill-ring-outer {
+  width: 275px;
+  height: 98px;
+  transform: rotateX(67deg);
+  animation: skill-orbit 16s linear infinite;
+}
+
+.skill-ring-inner {
+  width: 210px;
+  height: 76px;
+  border-color: rgb(6 162 194 / 0.42);
+  transform: rotateX(67deg) rotateZ(55deg);
+  animation: skill-orbit 11s linear infinite reverse;
+}
+
+.skill-core {
+  position: relative;
+  z-index: 1;
+  background: radial-gradient(circle at 35% 30%, #1c5273, #0b2942 65%, #111a3e);
+  border: 1px solid rgb(34 211 238 / 0.48);
+  box-shadow: 0 0 35px rgb(6 162 194 / 0.32), 0 0 75px rgb(6 162 194 / 0.15);
+}
+
+@media (max-width: 767px) {
+  .skill-ring-outer { width: 230px; }
+  .skill-ring-inner { width: 175px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-ring-outer,
+  .skill-ring-inner {
+    animation: none;
+  }
+}
